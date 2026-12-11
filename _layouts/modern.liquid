@@ -1,0 +1,145 @@
+{%- comment -%}
+  Lightweight base layout used by the home, publications and CV pages.
+  It does not depend on Bootstrap, MDB or any CDN asset, so pages stay small and
+  fast on mobile. The remaining al-folio layouts (blog, projects, ...) are left as they were.
+{%- endcomment -%}
+{%- capture full_name -%}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{%- endcapture -%}
+{%- if page.url == '/' -%}
+  {%- assign page_title = full_name -%}
+{%- else -%}
+  {%- capture page_title -%}{{ page.title | capitalize }} · {{ full_name }}{%- endcapture -%}
+{%- endif -%}
+{%- assign page_description = page.description | default: site.description | strip_html | strip_newlines | strip -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    <meta name="author" content="{{ full_name }}">
+    <meta name="description" content="{{ page_description }}">
+    {% if site.keywords %}<meta name="keywords" content="{{ site.keywords }}">{% endif %}
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url }}">
+    {% if site.serve_og_meta %}
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="{{ page_title }}">
+      <meta property="og:description" content="{{ page_description }}">
+      <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
+      {% if site.og_image %}<meta property="og:image" content="{{ site.og_image }}">{% endif %}
+    {% endif %}
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign redirect_url = site.baseurl | prepend: site.url %}
+      {% else %}
+        {% assign redirect_url = page.redirect %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ redirect_url }}">
+    {% endif %}
+    {% if site.icon.size <= 4 %}
+      <link
+        rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/modern.css' | relative_url | bust_file_cache }}">
+    <script>
+      // Apply the saved or system colour theme before the page paints.
+      (function () {
+        try {
+          var saved = localStorage.getItem('site-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-full">{{ full_name }}</span>
+          <span class="brand-short">
+            {%- assign name_parts = site.first_name | split: ' ' -%}
+            {%- for part in name_parts -%}
+              {{- part | slice: 0 -}}
+            {%- endfor %}
+            {{ site.last_name -}}
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a
+            href="{{ '/' | relative_url }}"
+            {% if page.url == '/' %}
+              aria-current="page"
+            {% endif %}
+            >About</a
+          >
+          {%- assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' -%}
+          {%- for p in nav_pages -%}
+            {%- unless p.dropdown -%}
+              {%- if p.title.size <= 3 -%}
+                {%- assign nav_label = p.title | upcase -%}
+              {%- else -%}
+                {%- assign nav_label = p.title | capitalize -%}
+              {%- endif -%}
+              <a
+                href="{{ p.url | relative_url }}"
+                {% if page.url == p.url %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- nav_label -}}
+              </a>
+            {%- endunless -%}
+          {%- endfor -%}
+          <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span
+          >&copy; {{ 'now' | date: '%Y' }}
+          {{ full_name -}}
+        </span>
+        {% if site.footer_text -%}
+          <span class="footer-note">{{ site.footer_text }}</span>
+        {%- endif %}
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var button = document.querySelector('.theme-toggle');
+        if (!button) return;
+        button.addEventListener('click', function () {
+          var root = document.documentElement;
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('site-theme', next);
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

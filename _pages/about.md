@@ -1,5 +1,5 @@
 ---
-layout: about
+layout: home
 title: about
 permalink: /
 subtitle: Ph.D. student · <a href='https://eee.postech.ac.kr/'>POSTECH Electrical Engineering</a> · Robot Learning Lab (RLLab)
