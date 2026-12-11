@@ -1056,3 +1056,71 @@ h3 {
     font-size: 13.5px;
   }
 }
+
+/* Repositories */
+
+.repo-user + .repo-user {
+  margin-top: 36px;
+}
+
+.prose .repo-user .section-head h2 {
+  margin: 0;
+}
+
+.prose .repo-card,
+.prose .repo-trophies {
+  display: block;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+.repo-card {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.repo-card img,
+.repo-trophies img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.repo-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.only-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .only-dark {
+  display: block;
+}
+
+:root[data-theme="dark"] .only-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .only-dark {
+    display: block;
+  }
+
+  :root:not([data-theme]) .only-light {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .repo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.prose .section-more {
+  text-decoration: none;
+}
