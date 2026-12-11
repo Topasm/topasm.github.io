@@ -67,7 +67,9 @@ layout: modern
                     <p>{{ item.maindescription }}</p>
                   {% endif %}
                   {% assign item_lines = item.description | default: item.items %}
-                  {% if item_lines %}
+                  {% if item_lines.size == 1 and item_lines[0].contents == null %}
+                    <p class="cv-note">{{ item_lines[0] }}</p>
+                  {% elsif item_lines %}
                     <ul class="cv-desc">
                       {% for line in item_lines %}
                         {% if line.contents %}
