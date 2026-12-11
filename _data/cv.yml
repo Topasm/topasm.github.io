@@ -15,20 +15,20 @@
       institution: <a href="https://eee.postech.ac.kr/">Department of Electrical Engineering, POSTECH</a>
       year: Feb 2026–present
       description:
-        - 'Advisor: Prof. Hyemin Ahn'
-        - 'Lab: Robot Learning Lab (RLLab)'
+        - "Advisor: Prof. Hyemin Ahn"
+        - "Lab: Robot Learning Lab (RLLab)"
     - title: M.S. in Artificial Intelligence
       institution: UNIST
       year: Mar 2024–Feb 2026
       description:
-        - 'Advisor: Prof. Hyemin Ahn'
-        - 'Lab: Artificial Intelligence and Human-Robot Interaction Lab (AI-HRI Lab)'
+        - "Advisor: Prof. Hyemin Ahn"
+        - "Lab: Artificial Intelligence and Human-Robot Interaction Lab (AI-HRI Lab)"
     - title: B.S. in Mechanical Engineering
       institution: Myongji University
       year: Mar 2018–Feb 2024
       description:
-        - 'Advisor: Prof. Dong-il Choi'
-        - 'Lab: Dynamic Robot Control Lab (DRCL)'
+        - "Advisor: Prof. Dong-il Choi"
+        - "Lab: Dynamic Robot Control Lab (DRCL)"
 
 - title: Research and Industry Experience
   type: time_table
@@ -58,32 +58,32 @@
   contents:
     - title: Proprioception-conditioned Visual Scene Generation for Robot World Modeling via Contrastive Learning and Diffusion
       institution: Journal of ICROS
-      year: '2025'
+      year: "2025"
       description:
         - S. H. Kim and H. Ahn
     - title: Design of a Wheel-Legged Robot using Linear 2-DOF Parallel Mechanism
       institution: KSME Conference
-      year: '2023'
+      year: "2023"
       description:
         - S. H. Kim and D. Choi
     - title: Application of TDOA Algorithm for Sound Source Direction Tracking
       institution: KSME Conference
-      year: '2023'
+      year: "2023"
       description:
         - T. Kim, S. H. Kim, and D. Choi
     - title: 2-DOF Parallel Mechanism for Linear Wheel-Legged Robot System
       institution: KSME Conference
-      year: '2023'
+      year: "2023"
       description:
         - S. H. Kim, T. Kim, S. Ryu, J. Han, and D. Choi
     - title: Ball Tracking and Trajectory Measurement System for Tennis Robot
       institution: KSME Conference
-      year: '2022'
+      year: "2022"
       description:
         - Y. Yang, S. Ahn, S. H. Kim, and D. Choi
     - title: Real-time Object Trajectory Prediction using AI and Stereo Vision
       institution: KSME Conference
-      year: '2022'
+      year: "2022"
       description:
         - Y. Yang, S. Ahn, S. H. Kim, and D. Choi
 
@@ -93,9 +93,9 @@
     - title: <a href="https://sites.google.com/view/gomoku-robot/">Demonstrating a Vision-Based AI Robot for Strategic Board Games</a>
       institution: Technical Report
       description:
-        - 'Taehwan Kim*, Dokeun Lee*, <strong>Seonghyeon Kim*</strong>, Yongjun Choi*, Sungjun Heo, Thi Thuy Ngan Duong, Kyungdon Joo, Namhun Kim, Jeong hwan Jeon, and Hyemin Ahn'
-        - '* The first four authors contributed equally.'
-        - 'Low-cost Gomoku robot integrating real-time vision, reinforcement learning decisions, and robotic arm control.'
+        - "Taehwan Kim*, Dokeun Lee*, <strong>Seonghyeon Kim*</strong>, Yongjun Choi*, Sungjun Heo, Thi Thuy Ngan Duong, Kyungdon Joo, Namhun Kim, Jeong hwan Jeon, and Hyemin Ahn"
+        - "* The first four authors contributed equally."
+        - "Low-cost Gomoku robot integrating real-time vision, reinforcement learning decisions, and robotic arm control."
 
 - title: Honors and Awards
   type: time_table
@@ -141,7 +141,7 @@
   contents:
     - title: Reviewer
       institution: IEEE International Conference on Robotics and Automation (ICRA)
-      year: '2025'
+      year: "2025"
     - title: Volunteer
       institution: LG Project-based Learning Program
       year: Summer 2025
