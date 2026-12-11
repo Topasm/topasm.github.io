@@ -1,0 +1,99 @@
+---
+---
+{%- comment -%} Publication entry for the modern layouts (used with --template bib_modern). {%- endcomment -%}
+<article class="pub" id="{{ entry.key }}">
+  {% if entry.abbr %}
+    <div class="pub-badge">
+      {%- if site.data.venues[entry.abbr].url -%}
+        <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
+      {%- else -%}
+        {{ entry.abbr }}
+      {%- endif -%}
+    </div>
+  {% endif %}
+  <div class="pub-body">
+    <h3 class="pub-title">
+      {%- if entry.html -%}
+        <a href="{% if entry.html contains '://' %}{{ entry.html }}{% else %}{{ entry.html | prepend: '/assets/html/' | relative_url }}{% endif %}">
+          {{- entry.title -}}
+        </a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif -%}
+    </h3>
+    <p class="pub-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign author_is_self = false -%}
+        {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+          {%- assign author_is_self = true -%}
+        {%- endif -%}
+        {%- if forloop.length > 1 and forloop.first == false -%}
+          {%- if forloop.last -%}
+            {% if forloop.length > 2 %},{% endif %} and
+          {% else -%}
+            ,
+          {% endif -%}
+        {%- endif -%}
+        {%- if author_is_self -%}
+          <strong class="me">
+            {{- author.first }}
+            {{ author_last_html -}}
+          </strong>
+        {%- else -%}
+          {{ author.first }}
+          {{ author_last_html }}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+    {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
+    {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
+    {%- capture venue -%}
+      {%- if entry.type == 'article' -%}{{ entry.journal }}
+      {%- elsif proceedings contains entry.type -%}{{ entry.booktitle }}
+      {%- elsif thesis contains entry.type -%}{{ entry.school }}
+      {%- endif -%}
+    {%- endcapture -%}
+    <p class="pub-venue">
+      {% if venue != '' -%}
+        <em>{{ venue }}</em>
+        {%- if entry.year %}, {% endif -%}
+      {%- endif -%}
+      {%- if entry.month %}{{ entry.month | capitalize }} {% endif -%}
+      {{- entry.year }}
+      {% if entry.note -%}
+        <span class="pub-note">{{ entry.note }}</span>
+      {%- endif %}
+    </p>
+    {%- capture pub_links -%}
+      {% if entry.award %}<span class="tag tag-award">{% if entry.award_name %}{{ entry.award_name }}{% else %}Award{% endif %}</span>{% endif %}
+      {% if entry.doi %}<a class="tag" href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+      {% if entry.arxiv %}<a class="tag" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
+      {% if entry.pdf %}<a class="tag" href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">PDF</a>{% endif %}
+      {% if entry.code %}<a class="tag" href="{{ entry.code }}">Code</a>{% endif %}
+      {% if entry.website %}<a class="tag" href="{{ entry.website }}">Website</a>{% endif %}
+      {% if entry.video %}<a class="tag" href="{{ entry.video }}">Video</a>{% endif %}
+      {% if entry.slides %}<a class="tag" href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Slides</a>{% endif %}
+      {% if entry.poster %}<a class="tag" href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Poster</a>{% endif %}
+    {%- endcapture -%}
+    {% assign pub_links_text = pub_links | strip %}
+    {% if pub_links_text != '' or entry.abstract or entry.bibtex_show %}
+      <div class="pub-links">
+        {{ pub_links }}
+        {% if entry.abstract %}
+          <details class="pub-more">
+            <summary class="tag">Abstract</summary>
+            <p>{{ entry.abstract }}</p>
+          </details>
+        {% endif %}
+        {% if entry.bibtex_show %}
+          <details class="pub-more">
+            <summary class="tag">BibTeX</summary>
+            <pre><code>{{ entry.bibtex | hideCustomBibtex | xml_escape }}</code></pre>
+          </details>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

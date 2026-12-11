@@ -1,0 +1,51 @@
+---
+layout: modern
+---
+{%- capture full_name -%}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{%- endcapture -%}
+<section class="hero">
+  {% if page.profile.image %}
+    {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+    {% assign profile_image_base = profile_image_path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' %}
+    <picture>
+      {% if site.imagemagick.enabled %}
+        <source srcset="{{ profile_image_base | append: '-480.webp' | relative_url }}" type="image/webp">
+      {% endif %}
+      <img
+        class="hero-photo"
+        src="{{ profile_image_path | relative_url | bust_file_cache }}"
+        alt="{{ page.profile.alt | default: full_name }}"
+        width="160"
+        height="160"
+        decoding="async"
+        fetchpriority="high"
+      >
+    </picture>
+  {% endif %}
+  <div class="hero-main">
+    <div class="hero-text">
+      <h1 class="hero-name">{{ full_name }}</h1>
+      {% if page.subtitle %}
+        <p class="hero-role">{{ page.subtitle }}</p>
+      {% endif %}
+    </div>
+    {% if page.social %}
+      <div class="hero-links">{% include modern/social_links.liquid %}</div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="prose home-prose">
+  {{ content }}
+</div>
+
+{% if page.selected_papers %}
+  <section class="section">
+    <div class="section-head">
+      <h2>Selected publications</h2>
+      <a class="section-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="publications">
+      {% bibliography --group_by none --query @*[selected=true]* --template bib_modern %}
+    </div>
+  </section>
+{% endif %}

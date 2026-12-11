@@ -1,0 +1,133 @@
+---
+layout: modern
+---
+{%- if page.cv_pdf -%}
+  {%- if page.cv_pdf contains '://' -%}
+    {%- assign cv_pdf_url = page.cv_pdf -%}
+  {%- else -%}
+    {%- assign cv_pdf_url = page.cv_pdf | prepend: 'assets/pdf/' | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+<article class="page cv">
+  <header class="page-header page-header-row">
+    <div>
+      <h1 class="page-title">{{ page.title | upcase }}</h1>
+      {% if page.description %}
+        <p class="page-description">{{ page.description }}</p>
+      {% endif %}
+    </div>
+    {% if cv_pdf_url %}
+      <a class="pill pill-solid" href="{{ cv_pdf_url }}" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4V15M7.5 10.5L12 15L16.5 10.5M5 20H19"/>
+        </svg>
+        <span>Download PDF</span>
+      </a>
+    {% endif %}
+  </header>
+
+  <nav class="chip-nav" aria-label="CV sections">
+    {% for entry in site.data.cv %}
+      <a href="#{{ entry.title | slugify }}">{{ entry.title }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for entry in site.data.cv %}
+    <section class="cv-section" id="{{ entry.title | slugify }}">
+      <h2>{{ entry.title }}</h2>
+      {% case entry.type %}
+        {% when 'map' %}
+          <dl class="cv-map">
+            {% for item in entry.contents %}
+              <dt>{{ item.name }}</dt>
+              <dd>{{ item.value }}</dd>
+            {% endfor %}
+          </dl>
+        {% when 'time_table' %}
+          <ol class="cv-list">
+            {% for item in entry.contents %}
+              <li class="cv-item">
+                <div class="cv-when">
+                  {{ item.year -}}
+                  {%- if item.location -%}
+                    <span class="cv-location">{{ item.location }}</span>
+                  {%- endif %}
+                </div>
+                <div class="cv-what">
+                  {% if item.title %}
+                    <h3 class="cv-title">{{ item.title }}</h3>
+                  {% endif %}
+                  {% if item.institution %}
+                    <p class="cv-org">{{ item.institution }}</p>
+                  {% endif %}
+                  {% if item.department %}
+                    <p class="cv-org">{{ item.department }}</p>
+                  {% endif %}
+                  {% if item.maindescription %}
+                    <p>{{ item.maindescription }}</p>
+                  {% endif %}
+                  {% assign item_lines = item.description | default: item.items %}
+                  {% if item_lines.size == 1 and item_lines[0].contents == null %}
+                    <p class="cv-note">{{ item_lines[0] }}</p>
+                  {% elsif item_lines %}
+                    <ul class="cv-desc">
+                      {% for line in item_lines %}
+                        {% if line.contents %}
+                          <li>
+                            {{ line.title }}
+                            <ul>
+                              {% for sub in line.contents %}
+                                <li>{{ sub }}</li>
+                              {% endfor %}
+                            </ul>
+                          </li>
+                        {% else %}
+                          <li>{{ line }}</li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% when 'list' %}
+          <ul class="cv-bullets">
+            {% for item in entry.contents %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% when 'nested_list' %}
+          <div class="cv-groups">
+            {% for group in entry.contents %}
+              <div class="cv-group">
+                <h3 class="cv-group-title">{{ group.title }}</h3>
+                {% if group.items %}
+                  <ul class="chips">
+                    {% for item in group.items %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% when 'list_groups' %}
+          <div class="cv-groups">
+            {% for group in entry.contents %}
+              <div class="cv-group">
+                <h3 class="cv-group-title">{{ group.category | default: group.title }}</h3>
+                <ul class="cv-bullets">
+                  {% for item in group.items %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="prose">{{ entry.contents }}</div>
+      {% endcase %}
+    </section>
+  {% endfor %}
+</article>
