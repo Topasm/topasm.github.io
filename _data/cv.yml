@@ -100,6 +100,11 @@
 - title: Honors and Awards
   type: time_table
   contents:
+    - title: RLLAB team — 3rd place (Encouragement Award), 2026 POSTECH AI XR Hackathon
+      institution: POSTECH Metaversity Education Office
+      year: Dec 2026
+      description:
+        - "Project: Twin"
     - title: RLLAB team — 4th place, 2026 Humanoid Challenge
       institution: RLLAB, POSTECH
       year: Jul 2026

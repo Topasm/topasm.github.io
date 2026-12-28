@@ -68,6 +68,13 @@ latest_posts:
 
 <ol class="timeline">
   <li>
+    <span class="tl-when">Dec 2026</span>
+    <div class="tl-what">
+      <p class="tl-title">The RLLAB team won third place (Encouragement Award) at the 2026 POSTECH AI XR Hackathon</p>
+      <p class="tl-sub">Project: Twin</p>
+    </div>
+  </li>
+  <li>
     <span class="tl-when">Jul 2026</span>
     <div class="tl-what">
       <p class="tl-title">The <a href="https://rllab.postech.ac.kr/rllab/bbs/gallery.do?mode=view&amp;articleNo=48070&amp;article.offset=0&amp;articleLimit=9">RLLAB team placed fourth at the 2026 Humanoid Challenge</a></p>
